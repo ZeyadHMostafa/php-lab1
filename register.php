@@ -8,7 +8,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   if (empty($_POST['username']))      $errors['username'] = "Username is required";
   if (strlen($_POST['password']) < 6) $errors['password'] = "Password must be 6+ chars";
 	if (empty($_POST['gender']))        $errors['gender'] = "Please select your gender.";
-  
+  if (($_POST['captcha'] ?? '') !== 'ABC12') $errors['captcha'] = "Invalid captcha";
+
 	if (empty($errors)) {
 		$fname   = str_replace("|", "-", $_POST['first_name']);
 		$lname   = str_replace("|", "-", $_POST['last_name']);

@@ -3,7 +3,7 @@
   <div>
     <label for="first_name">First Name:</label>
     <input type="text" id="first_name" name="first_name" 
-           value="<?= htmlspecialchars($_POST['first_name'] ?? '') ?>">
+           value="<?= htmlspecialchars($_POST['first_name'] ?? '') ?>" required>
     <?php if (isset($errors['first_name'])): ?>
       <span class="error"><?= $errors['first_name'] ?></span>
     <?php endif; ?>
@@ -13,7 +13,7 @@
   <div>
     <label for="last_name">Last Name:</label>
     <input type="text" id="last_name" name="last_name" 
-           value="<?= htmlspecialchars($_POST['last_name'] ?? '') ?>">
+           value="<?= htmlspecialchars($_POST['last_name'] ?? '') ?>" required>
     <?php if (isset($errors['last_name'])): ?>
       <span class="error"><?= $errors['last_name'] ?></span>
     <?php endif; ?>
@@ -45,7 +45,6 @@
           <?= $gender === 'female' ? 'checked' : '' ?> required>
     <label for="female">Female</label>
 
-    <!-- Error message display -->
     <?php if (isset($errors['gender'])): ?>
       <span class="error"><?= $errors['gender'] ?></span>
     <?php endif; ?>
@@ -72,7 +71,7 @@
   <div>
     <label for="username">Username:</label>
     <input type="text" id="username" name="username" 
-           value="<?= htmlspecialchars($_POST['username'] ?? '') ?>">
+           value="<?= htmlspecialchars($_POST['username'] ?? '') ?>" required>
     <?php if (isset($errors['username'])): ?>
       <span class="error"><?= $errors['username'] ?></span>
     <?php endif; ?>
@@ -81,7 +80,7 @@
   <!-- Password -->
   <div>
     <label for="password">Password:</label>
-    <input type="password" id="password" name="password">
+    <input type="password" id="password" name="password" required minlength=6>
     <?php if (isset($errors['password'])): ?>
       <span class="error"><?= $errors['password'] ?></span>
     <?php endif; ?>
@@ -101,7 +100,11 @@
   <div>
     <label for="captcha">Captcha:</label>
     <p><strong>ABC12</strong></p>
-    <input type="text" id="captcha" name="captcha">
+    <input type="text" id="captcha" name="captcha" required>
+    <!-- Add these lines below -->
+    <?php if (isset($errors['captcha'])): ?>
+      <span class="error"><?= $errors['captcha'] ?></span>
+    <?php endif; ?>
   </div>
 
   <!-- Form Actions -->
