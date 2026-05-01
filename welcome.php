@@ -12,7 +12,6 @@ $gender = $data['gender'] ?? '';
 $title = "Mr/Miss"; 
 if ($gender === 'male') $title = "Mr";
 if ($gender === 'female') $title = "Miss";
-
 ?>
 
 <!DOCTYPE html>
